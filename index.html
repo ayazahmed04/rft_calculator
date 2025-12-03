@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raised Flooring Calculator | Professional Estimation Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1><i class="fas fa-calculator"></i> Professional Raised Flooring Calculator</h1>
+            <p class="subtitle">Calculate panels, pedestals, stringers, and screws for your raised flooring project</p>
+        </header>
+
+        <!-- Main Calculator Area -->
+        <main class="calculator-container">
+            <!-- Input Mode Toggle -->
+            <div class="mode-toggle">
+                <button class="mode-btn active" id="mode-dimensions">
+                    <i class="fas fa-ruler-combined"></i> Calculate by Room Dimensions
+                </button>
+                <button class="mode-btn" id="mode-area">
+                    <i class="fas fa-border-all"></i> Calculate by Total Area
+                </button>
+            </div>
+
+            <!-- Input Sections -->
+            <div class="input-sections">
+                <!-- Dimensions Input (Visible by default) -->
+                <section class="input-section active" id="dimensions-input">
+                    <h2><i class="fas fa-expand-arrows-alt"></i> Room Dimensions</h2>
+                    
+                    <div class="unit-toggle">
+                        <span class="unit-label">Units:</span>
+                        <button class="unit-btn active" data-unit="m">Meters</button>
+                        <button class="unit-btn" data-unit="ft">Feet</button>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="room-length">
+                            <i class="fas fa-long-arrow-alt-right"></i> Length
+                            <span class="unit-display" id="length-unit">m</span>
+                        </label>
+                        <input type="number" id="room-length" min="0.1" step="0.1" value="5" placeholder="Enter length">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="room-width">
+                            <i class="fas fa-long-arrow-alt-right"></i> Width
+                            <span class="unit-display" id="width-unit">m</span>
+                        </label>
+                        <input type="number" id="room-width" min="0.1" step="0.1" value="4" placeholder="Enter width">
+                    </div>
+
+                    <div class="note">
+                        <i class="fas fa-info-circle"></i> Calculated area: <span id="calculated-area">20.00 m²</span>
+                    </div>
+                </section>
+
+                <!-- Area Input (Hidden by default) -->
+                <section class="input-section" id="area-input">
+                    <h2><i class="fas fa-border-all"></i> Direct Area Input</h2>
+                    
+                    <div class="input-group">
+                        <label for="total-area">
+                            <i class="fas fa-vector-square"></i> Total Area
+                            <span class="unit-display">m²</span>
+                        </label>
+                        <input type="number" id="total-area" min="0.1" step="0.1" value="20" placeholder="Enter area in m²">
+                    </div>
+                </section>
+
+                <!-- Configuration Options -->
+                <section class="config-section">
+                    <h2><i class="fas fa-cog"></i> Configuration</h2>
+                    
+                    <div class="config-group">
+                        <label for="wastage">
+                            <i class="fas fa-cut"></i> Wastage Percentage
+                            <span class="badge">Recommended: 10%</span>
+                        </label>
+                        <div class="slider-container">
+                            <input type="range" id="wastage-slider" min="0" max="20" step="1" value="10">
+                            <div class="slider-value">
+                                <span id="wastage-value">10%</span>
+                                <input type="number" id="wastage-input" min="0" max="50" value="10">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label for="pedestal-type">
+                            <i class="fas fa-th"></i> Pedestal Configuration
+                        </label>
+                        <select id="pedestal-type">
+                            <option value="flat">Flat Only (3.3 pedestals/m²)</option>
+                            <option value="mixed">Cross & Flat (2.6 cross + 0.7 flat/m²)</option>
+                        </select>
+                    </div>
+
+                    <div class="config-group">
+                        <label>
+                            <i class="fas fa-screwdriver"></i> Screw Details
+                        </label>
+                        <div class="screw-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Screws per meter:</span>
+                                <span class="detail-value">11 pcs</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Screws per kg:</span>
+                                <span class="detail-value">125 pcs</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Calculate Button -->
+            <div class="action-section">
+                <button id="calculate-btn" class="calculate-btn">
+                    <i class="fas fa-calculator"></i> Calculate Requirements
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <h2><i class="fas fa-chart-bar"></i> Material Requirements</h2>
+                
+                <div class="results-grid">
+                    <!-- Panel Results -->
+                    <div class="result-card highlight">
+                        <div class="result-icon">
+                            <i class="fas fa-th-large"></i>
+                        </div>
+                        <div class="result-content">
+                            <h3>Flooring Panels</h3>
+                            <div class="result-item">
+                                <span class="label">Quantity:</span>
+                                <span class="value" id="panel-count">56</span>
+                                <span class="unit">panels</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Area Covered:</span>
+                                <span class="value" id="panel-area">20.16</span>
+                                <span class="unit">m²</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Per m²:</span>
+                                <span class="value">2.78</span>
+                                <span class="unit">panels</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pedestal Results -->
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <div class="result-content">
+                            <h3>Pedestals</h3>
+                            <div class="result-item">
+                                <span class="label">Total:</span>
+                                <span class="value" id="pedestal-total">66</span>
+                                <span class="unit">pcs</span>
+                            </div>
+                            <div class="result-subgroup" id="pedestal-details">
+                                <!-- Filled by JavaScript -->
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Per m²:</span>
+                                <span class="value">3.30</span>
+                                <span class="unit">pcs</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stringer Results -->
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-grip-lines"></i>
+                        </div>
+                        <div class="result-content">
+                            <h3>Stringers</h3>
+                            <div class="result-item">
+                                <span class="label">Total:</span>
+                                <span class="value" id="stringer-count">100</span>
+                                <span class="unit">pcs</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Per m²:</span>
+                                <span class="value">5.00</span>
+                                <span class="unit">pcs</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Screw Results -->
+                    <div class="result-card">
+                        <div class="result-icon">
+                            <i class="fas fa-screwdriver"></i>
+                        </div>
+                        <div class="result-content">
+                            <h3>Screws</h3>
+                            <div class="result-item">
+                                <span class="label">Total:</span>
+                                <span class="value" id="screw-count">220</span>
+                                <span class="unit">pcs</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Weight:</span>
+                                <span class="value" id="screw-weight">1.76</span>
+                                <span class="unit">kg</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Per m²:</span>
+                                <span class="value">11.00</span>
+                                <span class="unit">pcs</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cost Estimate -->
+                    <div class="result-card cost-estimate">
+                        <div class="result-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="result-content">
+                            <h3>Quick Cost Estimate</h3>
+                            <div class="cost-inputs">
+                                <div class="input-group small">
+                                    <label for="panel-price">Panel Price (₹)</label>
+                                    <input type="number" id="panel-price" placeholder="Price per panel" value="1200">
+                                </div>
+                                <div class="input-group small">
+                                    <label for="pedestal-price">Pedestal Price (₹)</label>
+                                    <input type="number" id="pedestal-price" placeholder="Price per piece" value="85">
+                                </div>
+                            </div>
+                            <div class="result-item total-cost">
+                                <span class="label">Estimated Cost:</span>
+                                <span class="value" id="total-cost">₹ 85,920</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Card -->
+                    <div class="result-card summary">
+                        <div class="result-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="result-content">
+                            <h3>Project Summary</h3>
+                            <div class="summary-item">
+                                <i class="fas fa-vector-square"></i>
+                                <div>
+                                    <span class="label">Total Area:</span>
+                                    <span class="value" id="summary-area">20.00 m²</span>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <i class="fas fa-tools"></i>
+                                <div>
+                                    <span class="label">Total Items:</span>
+                                    <span class="value" id="summary-items">243</span>
+                                    <span class="unit">pcs</span>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <i class="fas fa-weight-hanging"></i>
+                                <div>
+                                    <span class="label">Total Weight:</span>
+                                    <span class="value" id="summary-weight">1.76</span>
+                                    <span class="unit">kg</span>
+                                </div>
+                            </div>
+                            <button class="export-btn">
+                                <i class="fas fa-file-export"></i> Export Results
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization Section -->
+            <div class="visualization-section">
+                <h2><i class="fas fa-chart-pie"></i> Material Distribution</h2>
+                <div class="visualization-container">
+                    <div class="chart-container">
+                        <canvas id="materialsChart"></canvas>
+                    </div>
+                    <div class="legend-container">
+                        <h4>Material Breakdown</h4>
+                        <div class="legend" id="materialsLegend">
+                            <!-- Filled by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Reference -->
+            <div class="reference-section">
+                <h2><i class="fas fa-lightbulb"></i> Quick Reference Guide</h2>
+                <div class="reference-grid">
+                    <div class="reference-card">
+                        <i class="fas fa-th-large"></i>
+                        <h4>Panel Specification</h4>
+                        <p>600mm × 600mm = 0.36 m² per panel</p>
+                        <p class="formula">Panels/m² = 2.78 pcs</p>
+                    </div>
+                    <div class="reference-card">
+                        <i class="fas fa-cube"></i>
+                        <h4>Pedestal Standards</h4>
+                        <p>Flat only: 3.3 pcs/m²</p>
+                        <p>Cross & Flat: 2.6 cross + 0.7 flat/m²</p>
+                    </div>
+                    <div class="reference-card">
+                        <i class="fas fa-grip-lines"></i>
+                        <h4>Stringer Standards</h4>
+                        <p>5 pcs per m²</p>
+                        <p>Standard length: 1.2m</p>
+                    </div>
+                    <div class="reference-card">
+                        <i class="fas fa-screwdriver"></i>
+                        <h4>Screw Standards</h4>
+                        <p>11 screws per meter</p>
+                        <p>125 screws = 1 kg</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-calculator"></i>
+                    <span>Raised Floor Calculator</span>
+                </div>
+                <div class="footer-info">
+                    <p>Professional estimation tool for raised flooring projects</p>
+                    <p class="copyright">© <span id="current-year">2023</span> | All calculations are estimates</p>
+                </div>
+                <div class="footer-actions">
+                    <button class="reset-btn" id="reset-calc">
+                        <i class="fas fa-redo"></i> Reset Calculator
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
